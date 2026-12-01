@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>West Bengal Staff Nurse GNM - 50 Question Mock Exam</title>
+<style>
+:root {
+  --ink:#172b4d; --muted:#62748a; --line:#dbe3ec; --paper:#fff;
+  --canvas:#f2f5f9; --navy:#102a43; --blue:#1769aa; --blue-soft:#e8f2fb;
+  --green:#16834a; --green-soft:#e8f6ee; --red:#bd3434; --red-soft:#fff0ef;
+  --amber:#a56610; --amber-soft:#fff5df; --shadow:0 8px 24px rgba(16,42,67,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #80b5e2;outline-offset:2px}
+.topbar{background:var(--navy);color:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:14px;letter-spacing:.01em}
+.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#ffffff1c;font-size:18px;flex:none}
+.top-note{font-size:10px;color:#c9d7e5;text-align:right;line-height:1.3}
+.shell{width:calc(100% - 20px);max-width:1180px;margin:14px auto 42px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.welcome{max-width:760px;margin:18px auto;padding:22px 17px}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.11em}
+h1{margin:9px 0;font-size:clamp(27px,8vw,38px);line-height:1.13;letter-spacing:-.035em}
+.lead{color:var(--muted);font-size:14px;max-width:620px;margin:10px 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:20px 0}
+.fact{padding:11px 9px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe;min-width:0}
+.fact strong{display:block;font-size:20px;line-height:1.15}
+.fact span{color:var(--muted);font-size:10px}
+.rules{padding:13px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;color:#40536a;font-size:12px}
+.rules b{color:var(--ink)}
+.primary,.secondary,.danger{border:0;border-radius:10px;padding:11px 13px;font-weight:750;min-height:44px;transition:background .12s,transform .12s}
+.primary{background:var(--blue);color:#fff;box-shadow:0 5px 12px #1769aa26}
+.primary:hover{background:#105b95}
+.secondary{background:#edf2f7;color:#27415c}
+.secondary:hover{background:#e2eaf2}
+.danger{background:#b83333;color:#fff}
+.full{width:100%;margin-top:18px;padding:14px}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;align-items:start}
+.exam-main{padding:16px 13px;min-height:0;min-width:0}
+.exam-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.subject{color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;line-height:1.35}
+.q-count{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
+.progress-track{width:100%;height:5px;background:#e9eef4;border-radius:100px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;width:0;background:var(--blue);border-radius:100px;transition:width .2s}
+.question{font-size:19px;line-height:1.4;font-weight:750;margin:20px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.options{display:grid;gap:9px}
+.option{text-align:left;border:1.5px solid var(--line);color:var(--ink);background:#fff;padding:12px;border-radius:12px;display:flex;align-items:flex-start;gap:10px;width:100%;min-height:52px;font-size:14px;line-height:1.4}
+.option:hover{border-color:#9db7d0;background:#fbfdff}
+.option.selected{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 2px #1769aa12}
+.option-key{flex:none;width:26px;height:26px;border-radius:8px;background:#eef2f6;display:grid;place-items:center;font-size:11px;font-weight:850;color:#52677e}
+.option.selected .option-key{background:var(--blue);color:#fff}
+.option-label{padding-top:2px;overflow-wrap:anywhere}
+.matching-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin:0 0 16px}
+.matching-column{min-width:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fbfcfe}
+.matching-title{padding:8px 9px;background:#edf4fa;color:#234a6d;font-size:12px;font-weight:850;border-bottom:1px solid var(--line)}
+.matching-row{display:flex;align-items:flex-start;gap:7px;padding:9px 8px;min-height:42px;border-bottom:1px solid #e8edf2;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.matching-row:last-child{border-bottom:0}
+.matching-key{flex:none;min-width:20px;font-weight:850;color:var(--blue)}
+.matching-text{min-width:0}
+.matching-instruction{grid-column:1/-1;color:var(--muted);font-size:11px;margin-top:1px}
+.exam-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch;gap:8px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.action-right{display:flex;gap:7px;min-width:0}
+.exam-actions button{min-width:0;width:100%;padding:10px 7px;font-size:12px}
+.sidebar{padding:11px;position:static;min-width:0;order:-1}
+.timer-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;background:#f7f9fc;border-radius:11px;border:1px solid var(--line)}
+.timer-label{font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:800;letter-spacing:.08em}
+.timer{font-variant-numeric:tabular-nums;font-size:23px;font-weight:850;letter-spacing:.03em;color:var(--navy)}
+.timer.warning{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:7px 11px;margin:10px 1px 8px;font-size:10px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:3px;display:inline-block;border:1px solid #cbd5df}
+.dot.answered{background:var(--blue);border-color:var(--blue)}
+.dot.current{background:#fff;border:2px solid var(--blue)}
+.palette{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.palette button{height:31px;min-height:31px;min-width:0;padding:0;border-radius:7px;border:1px solid var(--line);color:#52677e;background:#fff;font-size:10px;font-weight:750}
+.palette button.answered{background:var(--blue);color:#fff;border-color:var(--blue)}
+.palette button.current{outline:2px solid #78a9d1;outline-offset:1px}
+.palette button.answered.current{outline-color:var(--blue)}
+.sidebar-submit{width:100%;margin-top:10px;min-height:42px}
+.smallprint{color:var(--muted);font-size:10px;margin-top:9px;text-align:center}
+.hidden{display:none!important}
+.results-head{padding:20px 16px;margin-bottom:13px}
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:17px 0 0}
+.result-stat{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfcfe;min-width:0}
+.result-stat strong{display:block;font-size:23px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result-stat span{font-size:10px;color:var(--muted)}
+.score{color:var(--green)}
+.review-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 10px}
+.review-toolbar button{font-size:12px;padding:9px 11px;min-height:40px;white-space:nowrap}
+.review-card{padding:15px;margin-bottom:11px;scroll-margin-top:12px;min-width:0}
+.review-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.review-question{font-weight:750;font-size:15px;margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-option{border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:6px 0;font-size:12px;line-height:1.4;display:flex;flex-wrap:wrap;gap:7px}
+.review-option.correct{background:var(--green-soft);border-color:#9dd6b5;color:#145d37;font-weight:700}
+.review-option.wrong-selected{background:var(--red-soft);border-color:#e7aaaa;color:#962929}
+.review-badge{font-size:10px;border-radius:999px;padding:5px 8px;font-weight:800}
+.review-badge.correct{color:#145d37;background:var(--green-soft)}
+.review-badge.wrong{color:#962929;background:var(--red-soft)}
+.review-badge.skipped{color:#785312;background:var(--amber-soft)}
+.review-explain{font-size:11px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+.footer{text-align:center;color:#8291a3;font-size:10px;margin:22px 0 0;padding:0 8px}
+@media (min-width:600px){
+  .topbar{padding:13px 22px}.brand{font-size:15px}.top-note{font-size:11px}
+  .shell{width:calc(100% - 32px);margin:22px auto 55px}
+  .welcome{margin:36px auto;padding:clamp(25px,4vw,44px)}
+  .lead{font-size:15px}.fact{padding:14px}.fact strong{font-size:23px}.fact span{font-size:12px}
+  .rules{font-size:13px;padding:15px}.exam-main{padding:24px;min-height:440px}
+  .question{font-size:21px;margin:25px 0 19px}.option{font-size:15px;padding:14px 15px}
+  .matching-board{gap:14px;margin-bottom:19px}.matching-title{font-size:13px;padding:10px 12px}.matching-row{font-size:14px;padding:11px 12px}
+  .exam-actions{margin-top:28px;padding-top:18px}.exam-actions button{font-size:14px;padding:11px 13px}
+  .results-head{padding:28px}.review-card{padding:20px}.review-question{font-size:16px}.review-option{font-size:13px}
+  .results-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.result-stat{padding:14px}.result-stat span{font-size:11px}
+}
+@media (min-width:860px){
+  .exam-layout{grid-template-columns:minmax(0,1fr) 285px;gap:18px}
+  .exam-main{grid-column:1;grid-row:1}
+  .sidebar{grid-column:2;grid-row:1;order:0;position:sticky;top:14px;padding:17px}
+  .timer-card{display:block;text-align:center;padding:14px}
+  .timer-label{font-size:11px}.timer{font-size:31px}
+  .legend{gap:9px 11px;margin:15px 0;font-size:10px}
+  .palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  .palette button{height:37px;min-height:37px;font-size:12px;border-radius:8px}
+  .sidebar-submit{margin-top:16px}
+}
+@media (max-width:360px){
+  .top-note{display:none}.shell{width:calc(100% - 14px)}
+  .welcome{padding:19px 13px}.fact{padding:9px 6px}.fact strong{font-size:18px}
+  .exam-main{padding:14px 10px}.sidebar{padding:9px}
+  .palette{gap:3px}.palette button{height:29px;min-height:29px;font-size:9px}
+  .matching-board{gap:6px}.matching-row{padding:8px 6px;font-size:11px;gap:5px}
+  .exam-actions{grid-template-columns:1fr 1.8fr;gap:6px}.exam-actions button{font-size:11px;padding:9px 5px}
+}
+@media print{
+  body{background:#fff}.topbar,.review-toolbar,.footer{display:none!important}
+  .shell{width:100%;margin:0}.results-head,.review-card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">✚</div><div>Staff Nurse GNM Mock Test</div></div>
+  <div class="top-note">West Bengal Health Recruitment Board · Set 1</div>
+</header>
+<main class="shell">
+  <section id="welcome" class="panel welcome">
+    <div class="eyebrow">Computer Based Test · Practice Exam</div>
+    <h1>West Bengal Staff Nurse<br>Grade II (GNM)</h1>
+    <p class="lead">A 50-question practice exam based on Set 1 of the uploaded answer-key paper. Choose one option for each question and submit before the timer ends.</p>
+    <div class="facts">
+      <div class="fact"><strong>50</strong><span>Questions</span></div>
+      <div class="fact"><strong>60 min</strong><span>Time limit</span></div>
+      <div class="fact"><strong>100</strong><span>Maximum marks</span></div>
+    </div>
+    <div class="rules">
+      <b>Marking scheme</b><br>
+      Correct answer: <b>+2 marks</b> &nbsp;·&nbsp; Wrong answer: <b>−0.5 marks</b> &nbsp;·&nbsp; Unanswered: <b>0 marks (no penalty)</b><br>
+      The timer starts when you select <b>Start Exam</b>. The exam submits automatically when time runs out. Correct answers are hidden until you submit.
+    </div>
+    <button id="startBtn" class="primary full">Start Exam <span aria-hidden="true">→</span></button>
+    <p class="smallprint">Use the question palette to jump to any question. Your answers remain selected as you navigate.</p>
+  </section>
+
+  <section id="exam" class="exam-layout hidden" aria-live="polite">
+    <div class="panel exam-main">
+      <div class="exam-head">
+        <span id="subjectTag" class="subject">Subject</span>
+        <span id="questionCount" class="q-count">Question 1 of 50</span>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="questionText" class="question"></div>
+      <div id="options" class="options"></div>
+      <div class="exam-actions">
+        <button id="prevBtn" class="secondary">← Previous</button>
+        <div class="action-right">
+          <button id="clearBtn" class="secondary">Clear</button>
+          <button id="nextBtn" class="primary">Next →</button>
+        </div>
+      </div>
+    </div>
+    <aside class="panel sidebar">
+      <div class="timer-card">
+        <div class="timer-label">Time remaining</div>
+        <div id="timer" class="timer">60:00</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot answered"></i> Answered</span>
+        <span><i class="dot current"></i> Current</span>
+        <span><i class="dot"></i> Not answered</span>
+      </div>
+      <div id="palette" class="palette" aria-label="Question navigation"></div>
+      <button id="submitBtn" class="danger sidebar-submit">Submit Exam</button>
+      <p id="answeredCount" class="smallprint">0 of 50 answered</p>
+    </aside>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="panel results-head">
+      <div class="eyebrow">Exam submitted</div>
+      <h1>Your Result</h1>
+      <p class="lead">Your answers have been checked against the correct options marked in the source answer-key PDF.</p>
+      <div class="results-grid">
+        <div class="result-stat"><strong id="scoreValue" class="score">0</strong><span>Total marks obtained</span></div>
+        <div class="result-stat"><strong id="correctValue">0</strong><span>Correct answers (+2)</span></div>
+        <div class="result-stat"><strong id="wrongValue">0</strong><span>Wrong answers (−0.5)</span></div>
+        <div class="result-stat"><strong id="unansweredValue">0</strong><span>Unanswered (0)</span></div>
+      </div>
+      <div class="review-toolbar">
+        <div><b>Answer review</b><div class="smallprint" style="text-align:left">All 50 questions and correct options are shown below. Question 8 is displayed as a two-column matching question.</div></div>
+        <button id="printBtn" class="secondary">Print Result</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+  <div class="footer">Practice exam generated from the first 50-question set in the uploaded PDF. No answers are shown before submission.</div>
+</main>
+<script>
+const QUESTIONS = [{"number": 1, "subject": "Anatomy and Physiology", "question": "Which of the following structures is present in both prokaryotic and eukaryotic cells?", "options": ["Mitochondria", "Nucleus", "Ribosomes", "Chloroplasts"], "correct": 2}, {"number": 2, "subject": "Anatomy and Physiology", "question": "Which of the following cranial nerve problems will be most likely noted in a patient who has difficulty shrugging their shoulders?", "options": ["Trigeminal nerve", "Vestibulocochlear nerve", "Glossopharyngeal nerve", "Spinal Accessory nerve"], "correct": 3}, {"number": 3, "subject": "Anatomy and Physiology", "question": "Which type of tissue is specialized to perform protective, absorptive and secretory functions in the human body?", "options": ["Connective tissue", "Muscular tissue", "Epithelial tissue", "Nervous tissue"], "correct": 2}, {"number": 4, "subject": "Anatomy and Physiology", "question": "What is the location of the Thebesian valve in the heart?", "options": ["Opening of the inferior vena cava into the left atrium", "Opening of the superior vena cava into the right atrium", "Opening of the pulmonary veins into the left atrium", "Opening of the coronary sinus into the right atrium"], "correct": 3}, {"number": 5, "subject": "Anatomy and Physiology", "question": "A nurse is conducting a health education session on reproductive health for women. Which of the following advices would be most appropriate to promote reproductive health?", "options": ["Instruct women to change sanitary napkins only twice daily during menstruation", "Recommend routine vaginal douching or use of intimate hygiene sprays", "Advise sexually active women aged 25 to 60 years to undergo regular Pap smear screening", "Encourage sexual intercourse during menstruation to maintain intimacy"], "correct": 2}, {"number": 6, "subject": "Microbiology", "question": "Who introduced handwashing with chlorinated lime solution technique to prevent the spread of infection in the mid-19th century?", "options": ["Joseph Lister", "Ignaz Semmelweis", "Antonie Leeuwenhoek", "Louis Pasteur"], "correct": 1}, {"number": 7, "subject": "Microbiology", "question": "The specialized branch of biology, known as Mycology, is:", "options": ["The study of bacteria and single-celled organisms.", "The study of viruses and their effects on host cells.", "The study of fungi, including yeasts, molds, and mushrooms.", "The study of microscopic algae and marine life."], "correct": 2}, {"number": 8, "subject": "Microbiology", "question": "Match the hypersensitivity reaction in Column A with its corresponding common name in Column B. Column A Column B 1. Type I A. Cytotoxic 2. Type II B. Immune Complex 3. Type III C. Delayed Type 4. Type IV D. Anaphylactic", "options": ["1-B, 2-C, 3-A, 4-D", "1-D, 2-A, 3-B, 4-C", "1-C, 2-B, 3-D, 4-A", "1-A, 2-D, 3-C, 4-B"], "correct": 1}, {"number": 9, "subject": "Nutrition", "question": "Which of the following is an ancient culinary practice to preserve food such as mango and lime?", "options": ["Pickling", "Baking", "Grinding", "Pasteurizing"], "correct": 0}, {"number": 10, "subject": "Nutrition", "question": "Which of the following methods of heat transfer is mainly responsible for the cooking of food in a microwave oven?", "options": ["Convection", "Conduction", "Radiation", "Induction"], "correct": 2}, {"number": 11, "subject": "Nutrition", "question": "Which of the following foods is INCORRECTLY matched with its origin?", "options": ["Gelatin – Animal origin", "Agar-agar – Plant origin", "Honey – Animal origin", "Yeast – Mineral origin"], "correct": 3}, {"number": 12, "subject": "First Aid, Emergency Management, CPR (BLS & ALS)", "question": "Which of the following phases of the disaster management cycle includes activities like search and rescue and providing immediate medical care?", "options": ["Disaster recovery", "Disaster preparedness", "Disaster response", "Disaster mitigation"], "correct": 2}, {"number": 13, "subject": "First Aid, Emergency Management, CPR (BLS & ALS)", "question": "A student is found in her hostel room after ingesting 10 sleeping pills. What is the most appropriate first aid action?", "options": ["Offer food to slow drug absorption", "Give milk as an antidote", "Induce vomiting to remove the pills", "Arrange immediate transport to the nearest hospital"], "correct": 3}, {"number": 14, "subject": "First Aid, Emergency Management, CPR (BLS & ALS)", "question": "A 45-year-old farmer presents to your emergency department with progressive shortness of breath, excessive salivation, tearing, and muscle twitching, which began after he was spraying crops. He is agitated and complaining of abdominal cramps and blurred vision. What may be the probable diagnosis of the patient?", "options": ["Organophosphorus poisoning", "Opioid poisoning", "Lead poisoning", "Acetaminophen poisoning"], "correct": 0}, {"number": 15, "subject": "Nursing Foundation", "question": "What is the main benefit of meticulous perineal hygiene crucial for female patients, especially those with an indwelling urinary catheter?", "options": ["To prevent skin breakdown from excessive sweating", "To minimise the risk of a Urinary Tract Infection (UTI)", "To reduce the need for frequent linen changes", "To promote venous return in the lower extremities"], "correct": 1}, {"number": 16, "subject": "Nursing Foundation", "question": "Teaching a patient how to perform Kegel exercises to reduce urinary incontinence is an example of which step of the nursing process?", "options": ["Planning", "Diagnosis", "Implementation", "Evaluation"], "correct": 2}, {"number": 17, "subject": "Nursing Foundation", "question": "A nurse is administering a sublingual medication. Which instruction is the most appropriate?", "options": ["Chew the tablet for quick absorption", "Swallow immediately with water", "Place the tablet under the tongue until dissolved", "Keep the tablet on the cheek and swallow slowly"], "correct": 2}, {"number": 18, "subject": "Nursing Foundation", "question": "According to the Indian Public Health Standards (IPHS) 2022 for District Hospitals, which of the following is the correct minimum (essential) and desirable bed strength norm per million population?", "options": ["Minimum 2,000 beds and desirable 1,000 beds per million", "Minimum 1,000 beds and desirable 2,000 beds per million", "Minimum 500 beds and desirable 1,000 beds per million", "Both minimum and desirable norms are fixed at 1,500 beds per million"], "correct": 1}, {"number": 19, "subject": "Nursing Foundation", "question": "How is schistosomiasis infection mainly transmitted to humans?", "options": ["By consuming contaminated food products", "Through the bite of an infected mosquito", "By skin contact with freshwater containing larval parasites", "From person to person through direct physical contact"], "correct": 2}, {"number": 20, "subject": "Nursing Foundation", "question": "Which statement best explains why a patient with unrelieved acute pain may develop tachycardia and increased blood pressure?", "options": ["Pain increases parasympathetic activity.", "Pain triggers the release of endorphins.", "Pain activates the sympathetic nervous system.", "Pain suppresses cortisol release."], "correct": 2}, {"number": 21, "subject": "Medical Surgical Nursing (I & II)", "question": "What is the most common cause of hypocalcemia?", "options": ["Milk-alkali syndrome", "Vitamin D toxicity", "Hypoparathyroidism", "Prolonged immobility"], "correct": 2}, {"number": 22, "subject": "Medical Surgical Nursing (I & II)", "question": "Who performed the first human heart transplant in 1967?", "options": ["William Einthoven", "Christiaan Barnard", "Karl Land Steiner", "Carlo Matteucci"], "correct": 1}, {"number": 23, "subject": "Medical Surgical Nursing (I & II)", "question": "What is the main purpose of an electrocautery machine in surgery?", "options": ["To monitor the depth of anaesthesia and sedation", "To inject medication into cells, tissue or cavities", "To remove unwanted tissue and control bleeding", "To take X-ray images of internal organs or tissues"], "correct": 2}, {"number": 24, "subject": "Medical Surgical Nursing (I & II)", "question": "Which of the following is a nursing goal during the rehabilitation phase of burn care?", "options": ["Restoring optimal fluid and electrolyte balance", "Maintaining adequate body temperature", "Minimising patient’s and family’s anxiety", "Improving body image and self concept"], "correct": 3}, {"number": 25, "subject": "Medical Surgical Nursing (I & II)", "question": "Which of the following is NOT an essential component of an Emergency Operations Plan (EOP) aimed at improving emergency preparedness?", "options": ["Conducting disaster practice drills", "Planning internal and external communication systems", "Preparing a data management strategy", "Scheduling staff vacation plans"], "correct": 3}, {"number": 26, "subject": "Medical Surgical Nursing (I & II)", "question": "What should the nurse do first during a hospital fire?", "options": ["Run outside", "Rescue patients and activate the fire alarm", "Use elevators for evacuation", "Lock the doors"], "correct": 1}, {"number": 27, "subject": "Medical Surgical Nursing (I & II)", "question": "Which surgical procedure involves in creating an artificial opening or window in the bone in the inner ear for hearing loss?", "options": ["Fenestration procedure", "Cald Well Luc operation", "Duhamel surgery", "Mustard procedure"], "correct": 0}, {"number": 28, "subject": "Medical Surgical Nursing (I & II)", "question": "A patient presents with increased nervousness, irritability, palpitations, flushed skin and prominently bulged eyes. The nurse recognises these as the characteristic symptoms of which of the following endocrine disorders?", "options": ["Thyrotoxicosis", "Subacute Thyroiditis", "Hashimoto’s disease", "Myxedema coma"], "correct": 0}, {"number": 29, "subject": "Medical Surgical Nursing (I & II)", "question": "Which clinical sign suggests fluid overload in a patient with chronic kidney disease (CKD)?", "options": ["Dry mucous membranes", "Crackles in lungs and edema in legs", "Decreased blood pressure", "Increased urine output"], "correct": 1}, {"number": 30, "subject": "Child Health Nursing including Essential Newborn Care", "question": "Which of the following childhood conditions presents with hoarseness, a barking cough, noisy breathing (stridor), and difficulty breathing?", "options": ["Pneumonia", "Bronchitis", "Croup", "Pertussis"], "correct": 2}, {"number": 31, "subject": "Child Health Nursing including Essential Newborn Care", "question": "Which of the following logos represents an under-five clinic?", "options": ["A large triangle with 4 smaller triangles, with centre one in red", "A circle in the centre with an outer enveloping triangle", "An inverted red triangle with a written slogan", "A coloured wheel with 17 icons with messages"], "correct": 0}, {"number": 32, "subject": "Child Health Nursing including Essential Newborn Care", "question": "What is the correct and safest insertion depth for an enema tip in an infant?", "options": ["4.5 to 5 inches", "3.5 to 4 inches", "2.5 to 3 inches", "1 to 1.5 inches"], "correct": 3}, {"number": 33, "subject": "Child Health Nursing including Essential Newborn Care", "question": "The main purpose of nebulization in pediatric patients is to:", "options": ["Administer oral medications", "Deliver medications directly to the airway as a mist", "Measure lung capacity", "Increase oxygen saturation without medication"], "correct": 1}, {"number": 34, "subject": "Mental Health Nursing", "question": "How was the term 'lunatic' defined in the Indian Lunacy Act, 1912?", "options": ["A mental hospital for people with unsound mind", "A person with behavioural disturbances", "An idiot or a person of unsound mind", "A person with maladjustment in living"], "correct": 2}, {"number": 35, "subject": "Mental Health Nursing", "question": "Which of the following phases of the therapeutic relationship is primarily focused on exchanging feelings, evaluating progress and reinforcing gains?", "options": ["Orientation phase;", "Working phase", "Pre-interaction phase", "Termination phase"], "correct": 3}, {"number": 36, "subject": "Mental Health Nursing", "question": "Which of the following best describes the primary goal of Milieu therapy?", "options": ["Restructuring maladaptive patient and family interactional styles", "Exploring patient and family dynamics in relation to psychopathology", "Providing a therapeutic and supportive social environment for patient", "Strengthening external resources and parental coping mechanisms"], "correct": 2}, {"number": 37, "subject": "Mental Health Nursing", "question": "Which of the following best describes 'thought broadcasting', according to Kurt Schneider's classification of first-rank symptoms in psychotic disorders?", "options": ["The belief that thoughts are being removed from one's mind by an external force", "The sensation that one's thoughts are escaping into the external world for others to hear", "The experience of one's actions or impulses being controlled or influenced by an external agency", "The belief that one's thoughts are not their own, but are being inserted into their mind by an external force"], "correct": 1}, {"number": 38, "subject": "Community Health Nursing (I & II)", "question": "Which is true regarding the Indian Red Cross Society (IRCS)?", "options": ["Government regulatory body", "Private corporation focused on profit", "Voluntary humanitarian organisation", "Local government agency"], "correct": 2}, {"number": 39, "subject": "Community Health Nursing (I & II)", "question": "What was a major focus of NACP-I (1992) when the Government of India launched the first National AIDS Control Programme?", "options": ["Nationwide scale-up of ART services", "Establishment of surveillance and safe-blood systems with awareness generation", "Introduction of the Test and Treat Policy", "Integration of HIV services into Sampoorna Suraksha Kendras"], "correct": 1}, {"number": 40, "subject": "Community Health Nursing (I & II)", "question": "Which of the following is NOT an effective strategy for Kala-azar control as per the National Vector Borne Disease Control Programme (NVBDCP)?", "options": ["Early diagnosis and complete case management", "Vector control measures (e.g., insecticide spraying)", "Community engagement and health education", "Mandatory vaccination for citizens in the endemic areas"], "correct": 3}, {"number": 41, "subject": "Community Health Nursing (I & II)", "question": "What is the main reason for population growth in Stage 2 of the demographic transition cycle?", "options": ["A sudden increase in the birth rate due to improved conditions", "A decrease in the death rate while the birth rate remains high", "A significant increase in population due to immigration", "Both birth and death rates are falling simultaneously."], "correct": 1}, {"number": 42, "subject": "Midwifery and Gynaecological Nursing", "question": "What is the other name of Lochia rubra?", "options": ["Lochia Alba", "Lochia Serosa", "Lochia Cruenta", "Postpartum Leukorrhea"], "correct": 2}, {"number": 43, "subject": "Midwifery and Gynaecological Nursing", "question": "Who is known as the 'first female midwife' or 'first female physician' in ancient Athens, who disguised herself as a man to study medicine?", "options": ["Callista Roy", "Agnodice", "Martha Roger", "Nola Pender"], "correct": 1}, {"number": 44, "subject": "Midwifery and Gynaecological Nursing", "question": "Which of the following measurements is most indicative of fetal growth during a prenatal visit?", "options": ["Maternal weight gain", "Fundal height", "Maternal haemoglobin level", "Maternal heart rate"], "correct": 1}, {"number": 45, "subject": "Midwifery and Gynaecological Nursing", "question": "Fertilisation usually occurs in which part of the female reproductive tract?", "options": ["Uterine cavity", "Fallopian tube", "Cervical canal", "Ovary"], "correct": 1}, {"number": 46, "subject": "Midwifery and Gynaecological Nursing", "question": "Read the given assertion (A) and reason (R) and select the correct option based on the analysis of these statements. Assertion (A): For a newborn delivered by an HIV-positive mother, standard protocol dictates that the infant must start a prophylactic course of antiretroviral therapy (ART) immediately, ideally within 6 to 12 hours of birth. Reason (R): The goal of immediate newborn ART prophylaxis is to prevent the vertical transmission of the virus by treating any HIV that may have crossed the placenta or been acquired during the birthing process, thereby minimising the risk of mother-to-child transmission (MTCT).", "options": ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false.", "A is false, but R is true."], "correct": 0}, {"number": 47, "subject": "Midwifery and Gynaecological Nursing", "question": "Which diameter of the fetal skull extends from the junction of the neck and floor of the mouth to the center of the anterior fontanelle?", "options": ["Suboccipito-bregmatic", "Suboccipito-frontal", "Subomento-vertical", "Submento- bregmatic"], "correct": 3}, {"number": 48, "subject": "Midwifery and Gynaecological Nursing", "question": "In relation to the Indian Mother and Child Tracking System (MCTS), which of the following constitutes an ethical and legal concern?", "options": ["Improved monitoring of maternal health outcomes", "Security of sensitive personal data", "Streamlined reporting for healthcare providers", "Better tracking of immunization schedules"], "correct": 1}, {"number": 49, "subject": "Nursing Administration and Ward Management", "question": "What does the letter 'S' primarily represent in the acronym POSDCORB of administrative management theory?", "options": ["Scheduling", "Standardization", "Staffing", "Systematizing"], "correct": 2}, {"number": 50, "subject": "Nursing Administration and Ward Management", "question": "Which of the following is a potential major drawback of a poorly implemented Laissez-faire leadership approach?", "options": ["Resistance to change due to the leader's focus on tradition and rigidity", "Slow decision-making due to excessive leader consultation", "Lack of team coordination and clarity of roles, leading to low productivity", "High turnover caused by the leader micromanaging daily tasks"], "correct": 2}];
+// Question 8 is a true two-column matching question in the source paper.
+QUESTIONS[7].question = "Match the hypersensitivity reaction in Column A with its corresponding common name in Column B.";
+QUESTIONS[7].matching = {
+  columnA: [
+    { key: "1.", text: "Type I" },
+    { key: "2.", text: "Type II" },
+    { key: "3.", text: "Type III" },
+    { key: "4.", text: "Type IV" }
+  ],
+  columnB: [
+    { key: "A.", text: "Cytotoxic" },
+    { key: "B.", text: "Immune Complex" },
+    { key: "C.", text: "Delayed Type" },
+    { key: "D.", text: "Anaphylactic" }
+  ]
+};
+
+const EXAM_SECONDS = 60 * 60;
+const MARK_CORRECT = 2;
+const MARK_WRONG = -0.5;
+let answers = Array(QUESTIONS.length).fill(null);
+let current = 0;
+let secondsLeft = EXAM_SECONDS;
+let timerHandle = null;
+let submitted = false;
+
+const $ = (id) => document.getElementById(id);
+const letters = ['A', 'B', 'C', 'D'];
+
+function startExam() {
+  $('welcome').classList.add('hidden');
+  $('exam').classList.remove('hidden');
+  renderQuestion();
+  renderPalette();
+  updateAnsweredCount();
+  updateTimer();
+  timerHandle = setInterval(() => {
+    if (submitted) return;
+    secondsLeft -= 1;
+    updateTimer();
+    if (secondsLeft <= 0) submitExam(true);
+  }, 1000);
+}
+
+function updateTimer() {
+  const mins = Math.floor(Math.max(0, secondsLeft) / 60);
+  const secs = Math.max(0, secondsLeft) % 60;
+  $('timer').textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  $('timer').classList.toggle('warning', secondsLeft <= 5 * 60);
+}
+
+function optionLabel(q, index) {
+  return q.matching ? String(index + 1) : letters[index];
+}
+
+function createMatchingBoard(q) {
+  const board = document.createElement('div');
+  board.className = 'matching-board';
+  board.setAttribute('aria-label', 'Question matching columns');
+  const columns = [
+    { title: 'Column A', items: q.matching.columnA },
+    { title: 'Column B', items: q.matching.columnB }
+  ];
+  columns.forEach((column) => {
+    const section = document.createElement('section');
+    section.className = 'matching-column';
+    const heading = document.createElement('div');
+    heading.className = 'matching-title';
+    heading.textContent = column.title;
+    section.append(heading);
+    column.items.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'matching-row';
+      const key = document.createElement('span');
+      key.className = 'matching-key';
+      key.textContent = item.key;
+      const text = document.createElement('span');
+      text.className = 'matching-text';
+      text.textContent = item.text;
+      row.append(key, text);
+      section.append(row);
+    });
+    board.append(section);
+  });
+  const hint = document.createElement('div');
+  hint.className = 'matching-instruction';
+  hint.textContent = 'Choose the option below that gives the correct complete matching.';
+  board.append(hint);
+  return board;
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  $('subjectTag').textContent = q.subject;
+  $('questionCount').textContent = `Question ${current + 1} of ${QUESTIONS.length}`;
+  $('progressFill').style.width = `${((current + 1) / QUESTIONS.length) * 100}%`;
+  $('questionText').textContent = q.question;
+  const existingBoard = $('matchingBoard');
+  if (existingBoard) existingBoard.remove();
+  const options = $('options');
+  options.replaceChildren();
+  if (q.matching) {
+    const board = createMatchingBoard(q);
+    board.id = 'matchingBoard';
+    $('questionText').after(board);
+  }
+  q.options.forEach((optionText, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `option${answers[current] === index ? ' selected' : ''}`;
+    button.setAttribute('aria-pressed', answers[current] === index ? 'true' : 'false');
+    const key = document.createElement('span');
+    key.className = 'option-key';
+    key.textContent = optionLabel(q, index);
+    const label = document.createElement('span');
+    label.className = 'option-label';
+    label.textContent = optionText;
+    button.append(key, label);
+    button.addEventListener('click', () => {
+      answers[current] = index;
+      renderQuestion();
+      renderPalette();
+      updateAnsweredCount();
+    });
+    options.append(button);
+  });
+  $('prevBtn').disabled = current === 0;
+  $('prevBtn').style.opacity = current === 0 ? '.45' : '1';
+  $('nextBtn').textContent = current === QUESTIONS.length - 1 ? 'Last question' : 'Next →';
+}
+
+function renderPalette() {
+  const palette = $('palette');
+  palette.replaceChildren();
+  QUESTIONS.forEach((q, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = String(index + 1);
+    if (answers[index] !== null) button.classList.add('answered');
+    if (index === current) button.classList.add('current');
+    button.setAttribute('aria-label', `Go to question ${index + 1}${answers[index] !== null ? ', answered' : ', not answered'}`);
+    button.addEventListener('click', () => { current = index; renderQuestion(); renderPalette(); });
+    palette.append(button);
+  });
+}
+
+function updateAnsweredCount() {
+  const count = answers.filter((a) => a !== null).length;
+  $('answeredCount').textContent = `${count} of ${QUESTIONS.length} answered`;
+}
+
+function submitExam(auto = false) {
+  if (submitted) return;
+  const answered = answers.filter((a) => a !== null).length;
+  if (!auto) {
+    const ok = window.confirm(`Submit your exam now?\n\nAnswered: ${answered} / ${QUESTIONS.length}\nUnanswered: ${QUESTIONS.length - answered}\n\nYou cannot change your answers after submission.`);
+    if (!ok) return;
+  }
+  submitted = true;
+  if (timerHandle) clearInterval(timerHandle);
+  showResults(auto);
+}
+
+function showResults(auto) {
+  let correct = 0, wrong = 0, unanswered = 0;
+  QUESTIONS.forEach((q, i) => {
+    if (answers[i] === null) unanswered++;
+    else if (answers[i] === q.correct) correct++;
+    else wrong++;
+  });
+  const score = correct * MARK_CORRECT + wrong * MARK_WRONG;
+  $('exam').classList.add('hidden');
+  $('results').classList.remove('hidden');
+  $('scoreValue').textContent = `${score.toFixed(2)} / 100`;
+  $('correctValue').textContent = correct;
+  $('wrongValue').textContent = wrong;
+  $('unansweredValue').textContent = unanswered;
+  const review = $('reviewList');
+  review.replaceChildren();
+  if (auto) {
+    const note = document.createElement('div');
+    note.className = 'panel review-card';
+    note.textContent = 'Time expired. Your exam was submitted automatically.';
+    review.append(note);
+  }
+  QUESTIONS.forEach((q, i) => {
+    const selected = answers[i];
+    const isCorrect = selected === q.correct;
+    const isUnanswered = selected === null;
+    const marks = isUnanswered ? 0 : (isCorrect ? MARK_CORRECT : MARK_WRONG);
+    const card = document.createElement('article');
+    card.className = 'panel review-card';
+    const top = document.createElement('div');
+    top.className = 'review-top';
+    const left = document.createElement('div');
+    const subject = document.createElement('span');
+    subject.className = 'subject';
+    subject.textContent = q.subject;
+    const num = document.createElement('span');
+    num.className = 'q-count';
+    num.style.marginLeft = '8px';
+    num.textContent = `Question ${i + 1}`;
+    left.append(subject, num);
+    const badge = document.createElement('span');
+    badge.className = `review-badge ${isUnanswered ? 'skipped' : (isCorrect ? 'correct' : 'wrong')}`;
+    badge.textContent = isUnanswered ? 'Not answered · 0 marks (no penalty)' : (isCorrect ? 'Correct · +2' : 'Incorrect · −0.5');
+    top.append(left, badge);
+    const question = document.createElement('div');
+    question.className = 'review-question';
+    question.textContent = q.question;
+    card.append(top, question);
+    if (q.matching) card.append(createMatchingBoard(q));
+    q.options.forEach((optionText, optionIndex) => {
+      const row = document.createElement('div');
+      row.className = 'review-option';
+      if (optionIndex === q.correct) row.classList.add('correct');
+      else if (optionIndex === selected) row.classList.add('wrong-selected');
+      const text = document.createElement('span');
+      text.textContent = `${optionLabel(q, optionIndex)}. ${optionText}`;
+      row.append(text);
+      if (optionIndex === q.correct) {
+        const mark = document.createElement('strong');
+        mark.textContent = ' ✓ Correct answer';
+        row.append(mark);
+      } else if (optionIndex === selected) {
+        const mark = document.createElement('strong');
+        mark.textContent = ' ✕ Your answer';
+        row.append(mark);
+      }
+      card.append(row);
+    });
+    const explain = document.createElement('div');
+    explain.className = 'review-explain';
+    explain.textContent = isUnanswered
+      ? `Correct answer: ${optionLabel(q, q.correct)} · ${q.options[q.correct]} · Marks: 0 (no penalty)`
+      : `Your answer: ${optionLabel(q, selected)} · ${q.options[selected]} | Correct answer: ${optionLabel(q, q.correct)} · ${q.options[q.correct]} | Marks: ${marks > 0 ? '+' : ''}${marks}`;
+    card.append(explain);
+    review.append(card);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('startBtn').addEventListener('click', startExam);
+$('prevBtn').addEventListener('click', () => { if (current > 0) { current--; renderQuestion(); renderPalette(); } });
+$('nextBtn').addEventListener('click', () => { if (current < QUESTIONS.length - 1) { current++; renderQuestion(); renderPalette(); } });
+$('clearBtn').addEventListener('click', () => { answers[current] = null; renderQuestion(); renderPalette(); updateAnsweredCount(); });
+$('submitBtn').addEventListener('click', () => submitExam(false));
+$('printBtn').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
